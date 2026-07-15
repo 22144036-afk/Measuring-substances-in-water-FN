@@ -316,11 +316,13 @@
 
                 // 1. Convert Action Strings from Hardware to English for UI Display
                 let displayAction = sysAction;
-                const upperAction = sysAction.toUpperCase();
+                const upperAction = sysAction.toUpperCase().trim();
                 if (upperAction.includes("XA NUOC BAN")) {
                     displayAction = "DRAINING DIRTY WATER";
                 } else if (upperAction.includes("BOM THEM")) {
                     displayAction = "PUMPING WATER";
+                } else if (upperAction.includes("BINH THUONG")) {
+                    displayAction = "NORMAL MONITORING";   
                 } else if (upperAction === "ON" || upperAction === "RUNNING") {
                     displayAction = "SYSTEM ACTIVE";
                 } else if (upperAction === "OFF" || upperAction === "STANDBY") {
